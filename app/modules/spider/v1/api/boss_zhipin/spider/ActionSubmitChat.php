@@ -76,7 +76,8 @@ class ActionSubmitChat extends ActionBase
             ]);
             if ($newchatDao)
             {
-                $msgs = $newchatDao->last_chat_content['msgs'];
+                $lastContent=$newchatDao->last_chat_content;
+                $msgs = $lastContent['msgs']??[];
                 $strs = [];
                 foreach ($msgs as $tmp_i => $msg)
                 {

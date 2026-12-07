@@ -30,7 +30,6 @@ class DbModel
 
     private $dbCnn = null;
 
-    private $conditions = [];
 
     /**
      * @return static
@@ -59,6 +58,9 @@ class DbModel
             $key = $this->getFileds()[$key];
         if (isset($this->attrsRecord[$key]))
         {
+            if($this->attrsRecord[$key]['isReadOnly']){
+                return false;
+            }
             //var_dump([$key,$val]);
             if ((is_null($this->attrsRecord[$key]['value']) && !is_null($val)) || $this->attrsRecord[$key]['value'] != $val)
             {
@@ -153,6 +155,10 @@ class DbModel
             {
                 $row['value']                                             = null;
                 $row['isChange']                                          = false;
+                $row['isReadOnly']=false;
+                if($row['Extra']==='VIRTUAL GENERATED'){
+                    $row['isReadOnly'] = true;
+                }
                 self::$columnInfo[$tableName]['columns'][$row['Field']] = $row;
                 if (is_null($this->pk) && strstr($row['Key'], 'PRI'))
                     self::$columnInfo[$tableName]['pk'] = $row['Field'];

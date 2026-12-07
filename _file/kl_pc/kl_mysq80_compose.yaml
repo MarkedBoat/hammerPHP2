@@ -1,0 +1,20 @@
+services:
+  kl_mysq80:
+    image: mysql:8.0.24
+    container_name: kl_mysq80
+    environment:
+      - TZ=Asia/Shanghai
+      - MYSQL_ROOT_PASSWORD=Xyz@2025
+    volumes:
+      - /mnt/c/myDoc/data/mysql8/conf:/etc/mysql/conf.d:rw
+      - /mnt/c/myDoc/data/mysql8/data:/var/lib/mysql:rw
+    ports:
+      - "3307:3306"
+    restart: unless-stopped
+    networks:
+      - kl_desktop_network
+
+networks:
+  kl_desktop_network:
+    external: true
+    name: kl_desktop_network

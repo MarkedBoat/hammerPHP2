@@ -17,6 +17,7 @@ class ActionDetailTasks extends ActionBase
      */
     public function run()
     {
+       // ini_set('memory_limit', '-1');
         if (0)
         {
             return json_decode('
@@ -32,6 +33,8 @@ class ActionDetailTasks extends ActionBase
 
         $todayZeroDate = date('Y-m-d 00:00:00', intval(time() / 86400) * 86400);
         $jobDao        = new BossJob();
+      //  return [$jobDao->getConnection()->setText("select max(id) from boss_job")->queryAll()];
+
         $tn            = $jobDao->getTableName();
         $sql           = "select id,job_id,title from {$tn} where 
                                       is_ok=1 and (

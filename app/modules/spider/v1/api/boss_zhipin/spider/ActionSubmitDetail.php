@@ -42,7 +42,7 @@ class ActionSubmitDetail extends ActionBase
         //var_dump($jobs, $_FILES);
 
         $jobDao = new BossJob();
-
+       // return [$jobDao->getConnection()->setText("select max(id) from boss_job")->queryAll()];
         $records = [];
         $errors  = [];
 
@@ -80,6 +80,10 @@ class ActionSubmitDetail extends ActionBase
         }
         if (isset($jobInfo['tags']) && is_array($jobInfo['tags']))
         {
+            if(is_string($jobDao->tags)){
+                $jobDao->tags = json_decode($jobDao->tags,true);
+            }
+            //var_dump($jobDao->getAttributes(),$jobDao->tags,$jobInfo['tags']);
             $tags         = $jobDao->tags;
             $tags         = array_unique(array_merge($tags, $jobInfo['tags']));
             $jobDao->tags = json_encode($tags, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
@@ -110,7 +114,8 @@ class ActionSubmitDetail extends ActionBase
         {
             $jobDao->is_jd_ol = Def::staYes;
         }
-
+       // var_dump($jobDao->getAttributes());
+       // die;
         $jobDao->save();
 
         return ['record' => $jobDao->getOpenInfo(), 'errors' => $errors];

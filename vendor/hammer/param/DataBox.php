@@ -91,7 +91,7 @@ class DataBox
         return $this;
     }
 
-    private function _verifyVal($val)
+    private function verifyVal($val)
     {
         if (isset($this->execSettingInfo['checkLength']))
         {
@@ -182,7 +182,7 @@ class DataBox
      */
     public function tryGetInt($key, $allNull = false)
     {
-        return $this->tryGet($key, self::typeInt, $allNull);
+        return $this->tryGetCore($key, self::typeInt, $allNull);
     }
 
 
@@ -207,7 +207,7 @@ class DataBox
      */
     public function tryGetString($key, $allNull = false)
     {
-        return $this->tryGet($key, self::typeString, $allNull);
+        return $this->tryGetCore($key, self::typeString, $allNull);
     }
 
     /**
@@ -231,7 +231,7 @@ class DataBox
      */
     public function tryGetBool($key, $allNull = false)
     {
-        return $this->tryGet($key, self::typeBool, $allNull);
+        return $this->tryGetCore($key, self::typeBool, $allNull);
     }
 
 
@@ -259,7 +259,7 @@ class DataBox
      */
     public function tryGetArray($key, $allNull = false)
     {
-        return $this->tryGet($key, self::typeArray, $allNull);
+        return $this->tryGetCore($key, self::typeArray, $allNull);
     }
 
 
@@ -289,7 +289,7 @@ class DataBox
     /**
      * @throws Exception
      */
-    private function __tryGet($key, $type, $allNull = false)
+    private function tryGetCore($key, $type, $allNull = false)
     {
         if (isset($this->coreArray[$key]))
         {
@@ -319,7 +319,7 @@ class DataBox
     /**
      * @throws Exception
      */
-    private function __getExisted($key, $type)
+    private function getExisted($key, $type)
     {
         if (isset($this->coreArray[$key]))
         {
@@ -344,7 +344,7 @@ class DataBox
     /**
      * @throws Exception
      */
-    private function __getNotEmpty($key, $type)
+    private function getNotEmpty($key, $type)
     {
         $this->execSettingInfo['key']  = $key;
         $this->execSettingInfo['type'] = $type;
@@ -365,7 +365,7 @@ class DataBox
                     throw new $class($err_msg, 400);
                 }
             }
-            //$this->_verifyVal($val);
+            //$this->verifyVal($val);
             return $val;
         }
         else
@@ -390,7 +390,7 @@ class DataBox
      * @return array|bool|int|string
      * @throws \Exception
      */
-    private function __getEmptyVal($type)
+    private function getEmptyVal($type)
     {
         switch ($type)
         {
@@ -424,7 +424,7 @@ class DataBox
     /**
      * @throws Exception
      */
-    private function __conv($val, $type, $key = '')
+    private function conv($val, $type, $key = '')
     {
         switch ($type)
         {
@@ -466,7 +466,7 @@ class DataBox
                 }
                 break;
         };
-        $this->_verifyVal($val);
+        $this->verifyVal($val);
         return $val;
     }
 

@@ -98,7 +98,7 @@ class MysqlPdoCmd
         ];
     }
 
-    private function __execute()
+    private function executeCore()
     {
         try
         {
@@ -114,18 +114,18 @@ class MysqlPdoCmd
 
     public function execute()
     {
-        return $this->execute();
+        return $this->executeCore();
     }
 
     public function queryAll()
     {
-        $this->execute();
+        $this->executeCore();
         return $this->cmd->fetchAll(\PDO::FETCH_ASSOC);
     }
 
     public function queryRow()
     {
-        $this->execute();
+        $this->executeCore();
         if (!$this->cmd->rowCount())
             return false;
         $result = array();
@@ -149,7 +149,7 @@ class MysqlPdoCmd
 
     public function queryScalar()
     {
-        $this->execute();
+        $this->executeCore();
         if (!$this->cmd->rowCount())
             return false;
         $this->cmd->setFetchMode(\PDO::FETCH_BOTH);

@@ -14,21 +14,6 @@ error_reporting(11);
 
 $host        = __HOST__;
 $configFiles = [
-    'kl-screenlock.fengmi.tv'   => 'test',
-    'kl1-screenlock.fengmi.tv'  => 'test',
-    'huxiaobao.fangtangtv.com'  => 'prod',
-    'pad-hxb.fangtangtv.com'    => 'prod',
-    'huxiaobao1.fangtangtv.com' => 'pre',
-    'porter.bfcode.com'         => 'debug',
-    //'porter.kl.com'             => 'dev0',
-    'porter.dev.com'            => 'poseidon_test',
-    'kl-home-pc:8001'           => 'kl-pc',
-    '127.0.0.1:8001'            => 'kl-pc',
-    'kl-home-pc:8002'           => 'kl-pc',
-    '127.0.0.1:8002'            => 'kl-pc',
-    'kl-home-pc:8003'           => 'kl-pc',
-    'kl-home-pc:8004'           => 'kl-pc',
-    '124.112.79.235:8002'       => 'kl-pc',
     'kl-home-pc'                => 'kl-pc',
     'kl-laptop-2021'            => 'kl-laptop-2021',
 
