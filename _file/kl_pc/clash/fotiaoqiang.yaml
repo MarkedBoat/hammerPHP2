@@ -1,0 +1,15 @@
+# 使用 prepend-rules 将规则插入到最前，保证优先匹配
+prepend-rules:
+  - IN-TYPE,SOCKS,socks-out
+  - IN-TYPE,HTTP,http-out
+
+# 确保你的两个上游代理已定义（如果主配置没有，可以在这里追加）
+prepend-proxies:
+  - name: "http-out"
+    type: http
+    server: 0.0.0.0
+    port: 22307
+  - name: "socks-out"
+    type: socks5
+    server: 0.0.0.0
+    port: 22308
